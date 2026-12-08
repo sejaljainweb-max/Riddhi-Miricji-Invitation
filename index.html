@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Riddhi & Miric ji · Wedding Invitation</title>
+  <meta name="description" content="An elegant wedding invitation for Riddhi & Miric Ji — 19-January 2027." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main id="app">
+
+
+    <!-- share button -->
+    <button id="share-btn" type="button" class="share-btn" aria-label="Share invitation as image">
+      <span class="share-idle"><i class="bi bi-share-fill"></i> Share</span>
+      <span class="share-loading d-none"><span class="spinner-border spinner-border-sm"></span> Preparing…</span>
+    </button>
+
+    <!-- Music Disc -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="assests/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="musicPlayer">
+      <div class="vinyl">
+        <div class="vinyl-center">
+          ♪
+        </div>
+      </div>
+    </div>
+
+    <!-- INTRO / VIDEO -->
+    <div id="video-screen" class="video-screen" role="button" aria-label="Tap to open invitation">
+      <video id="envelope-video" class="envelope-video" playsinline preload="auto" poster="assests/introposter.jpeg">
+        <source src="assests/intro.mp4" type="video/mp4" />
+      </video>
+      <img id="envelope-poster" src="assests/introposter.jpeg" alt="" aria-hidden="true" class="envelope-poster" />
+      <div class="tap-hint" id="tap-hint">
+        <p class="shimmer">Tap Seal to Open</p>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-section d-none">
+      <div id="rose-petals" class="rose-petals" aria-hidden="true"></div>
+      <div class="hero-image"></div>
+      <div class="hero-white-bed"></div>
+      <div class="hero-text text-center">
+        <p class="fade-up eyebrow" style="--d:1.25s">Our Wedding Invitation</p>
+        <div class="fade-up " style="--d:1.45s">
+          <h1 class="fade-up couple-names" style="--d:1.65s">Riddhi &amp; Miric ji </h1>
+          <div class="divider">
+            <span></span>
+            ✦
+            <span></span>
+          </div>
+        </div>
+        <button id="invitation-btn" class="button-in invitation-btn" style="--d:2.05s">
+          <span class="btn-border-outer"></span>
+          <span class="btn-border-inner"></span>
+          <span class="btn-label"> Open Invitation</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- INVITATION -->
+    <section class="invitation-section has-butterflies" data-butterflies="4" id="invitation-section">
+
+      <div class="container">
+
+        <h6 class="invite-small pt-5">
+          We Cordially Invite You to the
+        </h6>
+
+        <!-- <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div> -->
+
+        <h1 class="invite-title">
+          Wedding of
+        </h1>
+
+        <!-- <p class="invite-message">
+          Together with our beloved families,
+          we joyfully invite you to celebrate the beginning
+          of our forever. Your love, blessings and presence
+          will make our wedding day truly unforgettable.
+        </p> -->
+
+        <div class="family-wrapper">
+
+          <div class="family-card">
+
+            <h2>Bride</h2>
+
+            <h3>Riddhi</h3>
+
+            <p>
+              Grand-Daughter of
+            </p>
+            <h4>Smt.Suraj Devi Pukhrajji Durgani (balar)</h4>
+
+            <p class="mt-3">
+              Daughter of
+            </p>
+            <h4>Smt.Santosh Devi Kishoreji Durgani (balar)</h4>
+
+
+          </div>
+
+          <div class="divider">
+            <span></span>
+            ✦
+            <span></span>
+          </div>
+
+
+          <div class="family-card">
+
+            <h2>Groom</h2>
+
+            <h3>Miric ji</h3>
+
+            <p>
+              Grand-Son of
+            </p>
+            <h4>Late Smt.Sumathi Bai Pukhrajji Bhansali</h4>
+
+            <p class="mt-3">
+              Son of
+            </p>
+            <h4>Smt.Ranju Devi Dhirajlalji Bhansali</h4>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SCRATCH CARDS -->
+    <section class="scratch-section" id="scratch-section">
+
+      <div class="container">
+
+        <h6 class="scratch-title-small pt-4">
+          REVEAL OUR BIG DAY
+        </h6>
+
+        <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <h1 class="scratch-title">
+          Scratch each card
+        </h1>
+
+        <div class="scratch-wrapper">
+
+          <!-- Day -->
+          <div class="scratch-card">
+
+            <div class="heart">
+
+              <div class="heart-value">
+                19
+              </div>
+
+              <canvas class="scratchCanvas" data-label="DAY">
+              </canvas>
+
+              <svg class="heart-border" viewBox="0 0 100 100">
+
+                <path d="M50 88 C20 68 4 48 4 30
+                        C4 14 16 4 30 4
+                        C40 4 46 10 50 18
+                        C54 10 60 4 70 4
+                        C84 4 96 14 96 30
+                        C96 48 80 68 50 88 Z" />
+              </svg>
+
+            </div>
+
+            <p>DAY</p>
+
+          </div>
+
+          <!-- Month -->
+          <div class="scratch-card">
+
+            <div class="heart">
+
+              <div class="heart-value">
+                Jan
+              </div>
+
+              <canvas class="scratchCanvas" data-label="MONTH">
+              </canvas>
+
+              <svg class="heart-border" viewBox="0 0 100 100">
+
+                <path d="M50 88 C20 68 4 48 4 30
+                        C4 14 16 4 30 4
+                        C40 4 46 10 50 18
+                        C54 10 60 4 70 4
+                        C84 4 96 14 96 30
+                        C96 48 80 68 50 88 Z" />
+              </svg>
+
+            </div>
+
+            <p>MONTH</p>
+
+          </div>
+
+          <!-- Year -->
+          <div class="scratch-card">
+
+            <div class="heart">
+
+              <div class="heart-value">
+                2027
+              </div>
+
+              <canvas class="scratchCanvas" data-label="YEAR">
+              </canvas>
+
+              <svg class="heart-border" viewBox="0 0 100 100">
+
+                <path d="M50 88 C20 68 4 48 4 30
+                        C4 14 16 4 30 4
+                        C40 4 46 10 50 18
+                        C54 10 60 4 70 4
+                        C84 4 96 14 96 30
+                        C96 48 80 68 50 88 Z" />
+              </svg>
+
+            </div>
+
+            <p>YEAR</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- COUNTDOWN -->
+      <section class="countdown-section" id="countdownSection">
+
+        <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <div class="container">
+
+          <h1 class="date-text" id="togo">
+            Countdown To Our Forever
+          </h1>
+          <h2>
+            Wedding Date
+          </h2>
+
+          <h1 class="date-text">
+            19-January-2027
+          </h1>
+
+          <div class="countdown">
+
+            <div class="text-center">
+              <span id="days">00</span>
+              <small>Days</small>
+            </div>
+
+            <div class="text-center">
+              <span id="hours">00</span>
+              <small>Hours</small>
+            </div>
+
+            <div class="text-center">
+              <span id="minutes">00</span>
+              <small>Minutes</small>
+            </div>
+
+            <div class="text-center">
+              <span id="seconds">00</span>
+              <small>Seconds</small>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="divider mt-4">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+      </section>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section class="gallery-section">
+
+      <div class="container">
+
+        <h6 class="gallery-small">
+          OUR MEMORIES
+        </h6>
+
+        <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <h1 class="gallery-title">
+          Moments of Us
+        </h1>
+
+        <div class="gallery-slider">
+
+          <div class="gallery-track">
+
+            <div class="gallery-card">
+              <img src="assests/photo 1.jpg" alt="">
+              <h6 class="image-small">
+                OUR HAPPY MOMENT
+              </h6>
+
+
+            </div>
+
+            <div class="gallery-card">
+              <img src="assests/photo 2.jpg" alt="">
+              <h6 class="image-small">
+                OUR FOREVER PROMISE
+              </h6>
+            </div>
+
+            <div class="gallery-card">
+              <img src="assests/photo 3.jpg" alt="">
+              <h6 class="image-small">
+                OUR CHERISHING MOMENT
+              </h6>
+            </div>
+
+            <div class="gallery-card">
+              <img src="assests/photo 4.jpg" alt="">
+              <h6 class="image-small">
+                OUR TEASING MOMENT
+              </h6>
+            </div>
+
+            <div class="gallery-card">
+              <img src="assests/photo 5.jpg" alt="">
+              <h6 class="image-small">
+                HOLDING HANDS FOREVER
+              </h6>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- WEDDING FUNCTIONS -->
+    <section class="functions-section ">
+
+      <div class="container">
+
+        <h6 class="functions-small">
+          OUR CELEBRATIONS
+        </h6>
+
+        <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <h1 class="functions-title">
+          Here Comes Our Wedding Festivities
+        </h1>
+
+        <div class="divider mb-4">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <!-- Haldi -->
+        <div class="function-card">
+
+          <h2>Hues of Carnival </h2>
+
+          <div class="image-border">
+            <img src="assests/carnival1.jpeg" alt="Carnival">
+
+            <div class="function-overlay">
+              <p class="fo-date" style="color: rgb(206, 65, 14); font-size: 18px;">Monday · 18 January 2027</p>
+              <h3 class="fo-title" style="color: rgb(209, 53, 136); font-size: 55px;">Hues of Carnival</h3>
+              <p class="fo-time" style="color: rgb(206, 65, 14); font-size: 35px;">Time: 11:00 am</p>
+              <p class="fo-tagline" style="color:  rgb(209, 53, 136); font-size: 15px;">Where Joy Takes Over</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider mb-4">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <!-- Sangeet -->
+        <div class="function-card">
+
+          <h2>Sangeet Soiree</h2>
+
+
+
+          <div class="image-border">
+            <img src="assests/sangeet1.jpeg" alt="sangeet">
+
+            <div class="function-overlay">
+              <p class="fo-date" style="color: rgb(7, 13, 85); font-size: 15px;">Monday · 18 January 2027</p>
+              <h3 class="fo-title" style="color: rgb(223, 239, 252); font-size: 52px;">Sangeet Soiree</h3>
+              <p class="fo-time" style="color: rgb(7, 13, 85); font-size: 32px;">Time: 07:00 pm</p>
+              <p class="fo-tagline" style="color:  rgb(223, 239, 252); font-size: 12px;">Where Rhythms Meet Romance</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="divider mb-4">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <!-- Baraat -->
+        <div class="function-card">
+
+          <h2>Baraat Swagat</h2>
+
+
+
+          <div class="image-border">
+            <img src="assests/baraat1.jpeg" alt="baraat">
+             <div class="function-overlay">
+              <p class="fo-date" style="color: rgb(2, 43, 2);font-size: 14px;">Monday · 19 January 2027</p>
+              <h3 class="fo-title" style="color: rgb(207, 32, 43); font-size: 38px;">Baraat Swagat</h3>
+              <p class="fo-time" style="color:  rgb(2, 43, 2); font-size: 22px;">Time: 03:00 pm</p>
+              <p class="fo-tagline" style="color:  rgb(207, 32, 43); font-size: 15px;">Welcoming with Whole Heart</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="divider mb-4">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <!-- Wedding -->
+        <div class="function-card">
+
+          <h2>Wedding Vows</h2>
+
+          <div class="image-border">
+            <img src="assests/wedding1.jpeg" alt="wedding">
+             <div class="function-overlay">
+              <p class="fo-date" style="color: rgb(8, 95, 28); font-size: 18px;">Monday · 19 January 2027</p>
+              <h3 class="fo-title" style="color: rgb(222, 35, 54); font-size: 45px;">Wedding Vows</h3>
+              <p class="fo-time" style="color: rgb(8, 95, 28); font-size: 25px;">Milni: 05:00 pm</p>
+              <p class="fo-time" style="color: rgb(8, 95, 28); font-size: 25px;">Varmala & Phera: 05:39 pm</p>
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="divider mb-4">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+
+      </div>
+    </section>
+
+
+    <!-- VENUE -->
+    <section class="venue-section">
+
+      <div class="container text-center">
+
+        <h6 class="venue-small">
+          WEDDING VENUE
+        </h6>
+
+        <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <h1 class="venue-title">
+          Join Us Here
+        </h1>
+
+        <h2 class="venue-name">
+          Savera Resort <br>
+          Jalor-Rajasthan
+        </h2>
+
+        <p class="venue-address">
+
+        </p>
+
+        <div class="venue-map">
+
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4287.313451468746!2d72.47630139925272!3d25.365064845274006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3943a7414e550aab%3A0x6c7a9102759a7df!2sSavera%20Hotel%20%26%20Resort!5e0!3m2!1sen!2sin!4v1796636225677!5m2!1sen!2sin"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp-section">
+
+      <div class="container text-center">
+
+        <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <h1 class="venue-title">
+          Invited By
+        </h1>
+
+
+
+        <p class="rsvp-text">
+
+          Surjadevi Pukhrajji <br>
+          Kamladevi Bhalechandji <br>
+
+        </p>
+
+        <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <p class="rsvp-text">
+
+          Anita Devi - Babulal <br>
+          Santosh Devi - Kishore <br>
+          Jaya Devi - Nirmal <br>
+          Kashish - Mayank <br>
+          Mahima - Raj <br>
+          Kanishk, kanush, Rushali & Devansh <br>
+          Durgani (Balar) & Family
+
+        </p>
+
+        <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <h1 class="venue-title">
+          Warm Regards
+        </h1>
+
+        <p class="rsvp-text">
+
+          Manju Devi Rameshji Kawadmutha <br>
+          ( REWTADA ) <br> <br>
+
+          Neeta Dheerajji Gandhimutha <br>
+          ( SARAT ) <br> <br>
+
+          Babita Nikhilji Sofadiya <br>
+          ( REWATRA ) <br> <br>
+
+          Mamta Prashantji Gandhimutha <br>
+          ( SIYANA ) <br> <br>
+
+          Siddhi Mihirji Vedmutha <br>
+          ( REWTADA ) <br> <br>
+
+          Yesha Moksh Gandhimutha <br>
+          ( SARAT ) <br> <br>
+
+          Vidhi Pakshalji Sanghvi <br>
+          ( DHANSA ) <br> <br>
+
+          Sanjhvi <span></span>
+          ✦
+          <span></span> Jaini <span></span>
+          ✦
+          <span></span> Krishi <span></span>
+          ✦
+          <span></span> Bhav
+
+        </p>
+
+        <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+
+
+      </div>
+
+    </section>
+
+    <!-- THANK YOU -->
+    <section class="thankyou-section">
+
+      <div class="container text-center">
+
+
+
+        <h1 class="thank-title">
+
+          Thank You
+
+        </h1>
+
+        <p class="thank-text">
+
+          Thank you for being part of our journey.
+
+          Your love, blessings and presence
+          mean the world to us.
+
+          We can't wait to celebrate
+          this beautiful beginning together.
+
+        </p>
+
+        <div class="divider">
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <h2 class="couple-sign">
+
+          Riddhi & Miric Ji
+
+        </h2>
+
+      </div>
+
+    </section>
+
+    <!-- Heart Clip Path (shared SVG clip-path used by the scratch cards) -->
+    <svg width="0" height="0">
+
+      <defs>
+
+        <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+
+          <path d="M50 88
+        C20 68 4 48 4 30
+        C4 14 16 4 30 4
+        C40 4 46 10 50 18
+        C54 10 60 4 70 4
+        C84 4 96 14 96 30
+        C96 48 80 68 50 88 Z" transform="scale(.01)" />
+
+        </clipPath>
+
+      </defs>
+
+    </svg>
+
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
