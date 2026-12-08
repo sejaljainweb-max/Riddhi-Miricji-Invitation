@@ -185,7 +185,7 @@ HERO SECTION
 }
 
 .eyebrow {
-  margin: 0 0 .95rem;
+  margin: 5 0 0 .95rem;
   font-family: var(--font-serif);
   font-weight: 900;
   font-size: .75rem;
@@ -195,10 +195,10 @@ HERO SECTION
 }
 
 .couple-names {
-  margin: .25rem 0 0;
+  margin: .15rem 0 0;
   font-family: var(--font-script);
   color: var(--deep-red);
-  font-size: 3.25rem;
+  font-size: 45px;
   line-height: 1.02;
   font-weight: 400;
   word-spacing: .3em;
@@ -207,7 +207,7 @@ HERO SECTION
 
 .invitation-btn {
   position: relative;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
   padding: .75rem 2rem;
   border: 0;
   overflow: hidden;
@@ -359,7 +359,7 @@ SCRATCH SECTION
   clip-path: url(#heartClip);
   background: radial-gradient(circle at top, #fffdf9, #f5e8cf);
   font-family: 'Great Vibes', cursive;
-  font-size: 34px;
+  font-size: 24px;
   color: #7d2126;
 }
 
@@ -408,7 +408,7 @@ COUNTDOWN SECTION
 
 .countdown-section {
   background: #fbf7f2;
-  padding: 30px 20px;
+  padding: 30px 10px;
   max-height: 0;
   overflow: hidden;
   opacity: 0;
@@ -444,7 +444,7 @@ COUNTDOWN SECTION
 .date-text {
   text-align: center;
   font-family: 'Great Vibes', cursive;
-  font-size: 65px;
+  font-size: 55px;
   color: #7d2126;
   margin: 20px 0 60px;
 
@@ -453,12 +453,12 @@ COUNTDOWN SECTION
 .countdown {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .countdown div {
-  width: 120px;
+  width: 100px;
   padding: 25px;
   border-radius: 15px;
   background: white;
@@ -889,7 +889,7 @@ VENUE SECTION
 .couple-sign {
   margin-top: 50px;
   font-family: 'Great Vibes', cursive;
-  font-size: 98px;
+  font-size: 90px;
   color: #6e2d31;
   animation: floatName 4s ease-in-out infinite;
   word-spacing: .3em;
@@ -1180,7 +1180,7 @@ RESPONSIVE
 
   /* --- Countdown Section --- */
   .countdown-section {
-    padding: 0px 20px 50px;
+    padding: 0px 10px 50px;
   }
 
   .countdown-section h2 {
@@ -1191,12 +1191,12 @@ RESPONSIVE
   }
 
   .date-text {
-    font-size: 38px;
+    font-size: 28px;
     margin: 18px 0 40px;
   }
 
   .countdown {
-    gap: 12px;
+    gap: 7px;
   }
 
   .countdown div {
@@ -1361,7 +1361,7 @@ RESPONSIVE
   }
 
   .couple-sign {
-    font-size: 42px;
+    font-size: 38px;
   }
 
   .venue-map {
@@ -1763,4 +1763,91 @@ FIREFLIES ON FUNCTION IMAGES
 
 @media (prefers-reduced-motion: reduce) {
   .firefly { animation: none; opacity: .5; }
+}
+
+/*==================================================
+COUNTDOWN: ALL 4 BOXES IN ONE LINE ON MOBILE
+==================================================*/
+
+@media (max-width: 768px) {
+
+  .countdown {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .countdown div {
+    flex: 1 1 0;          /* 4 equal boxes that share the row */
+    width: auto;
+    min-width: 0;
+    padding: 12px 2px;
+  }
+
+  .countdown span {
+    font-size: 22px;
+  }
+
+  .countdown small {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+
+/*==================================================
+FUNCTION CARDS: TEXT AND IMAGE SCALE TO SCREEN SIZE
+==================================================*/
+
+/* text sizes now follow the image width (cqw = 1% of image width) */
+.function-card .image-border {
+  container-type: inline-size;
+}
+
+.fo-date {
+  font-size: calc(min(3.2cqw, 14px) * var(--fo-scale, 1));
+  letter-spacing: .3em;
+  margin-bottom: .4em;
+}
+
+.fo-title {
+  font-size: calc(min(10cqw, 44px) * var(--fo-scale, 1));
+  line-height: 1.1;
+}
+
+.fo-time {
+  font-size: calc(min(5cqw, 22px) * var(--fo-scale, 1));
+  margin: .2em 0;
+}
+
+.fo-tagline {
+  font-size: calc(min(2.8cqw, 13px) * var(--fo-scale, 1));
+  letter-spacing: .25em;
+}
+
+/* gentler zoom so the image edges don't look cropped */
+@keyframes fnZoom {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.02); }
+}
+
+/* slightly smaller images on phones */
+@media (max-width: 768px) {
+  .function-card {
+    max-width: 88%;
+  }
+}
+
+/*==================================================
+FUNCTION TEXT: SHRINK THE WHOLE GROUP ON PHONES
+==================================================*/
+
+@media (max-width: 768px) {
+  .function-overlay {
+    zoom: var(--fo-zoom, .6);
+  }
+}
+
+@media (max-width: 400px) {
+  .function-overlay {
+    zoom: var(--fo-zoom, .72);
+  }
 }
