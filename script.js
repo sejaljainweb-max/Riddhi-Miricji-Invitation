@@ -821,7 +821,7 @@ function bindShare() {
         $btn.find('.share-loading').removeClass('d-none');
 
         const shareData = {
-            title: 'Riddhi & MIric Ji Wedding Invitation',
+            title: 'Riddhi & Miric Ji Wedding Invitation',
             text: 'You are invited to our wedding 💍',
             url: window.location.href
         };
