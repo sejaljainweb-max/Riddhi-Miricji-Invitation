@@ -582,10 +582,15 @@ body.intro-lock {
 /* script.js duplicates the cards, so moving -50% loops perfectly */
 .gallery-track {
   --gap: 15px;
+  --shift: 0px;                  /* script.js measures one full set and puts it here */
   display: flex;
   gap: var(--gap);
-  padding-right: var(--gap);
   width: max-content;
+  will-change: transform;
+}
+
+/* the movement starts only after script.js has measured the track */
+.gallery-track.is-running {
   animation: galleryMove 25s linear infinite;
 }
 
@@ -1014,6 +1019,11 @@ body.intro-lock {
   color: var(--maroon);
 }
 
+.rsvp-bracket {
+  font-size: 0.85em;
+  display: inline-block;
+}
+
 .couple-sign {
   margin-top: 50px;
   font-family: var(--font-script);
@@ -1380,11 +1390,11 @@ body.opened .thankyou-section {
 
 @keyframes galleryMove {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translate3d(calc(var(--shift) * -1), 0, 0);
   }
 }
 

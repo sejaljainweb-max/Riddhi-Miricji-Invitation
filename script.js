@@ -46,7 +46,7 @@ $(function () {
         if (phase !== 'intro') return;
 
         music.volume = 0.30;
-        music.currentTime = 0;
+        music.currentTime = 12;
 
         music.play().then(function () {
             $(".vinyl").css("animation-play-state", "running");
@@ -560,10 +560,34 @@ $(function () {
     // can loop seamlessly.
     const track = document.querySelector(".gallery-track");
 
-    if (track) {
-        track.innerHTML += track.innerHTML;
-    }
+    if (track && !track.dataset.cloned) {
+        track.dataset.cloned = "1";
 
+        // add a second copy of every card, so the loop never ends
+        const originals = Array.from(track.children);
+        originals.forEach(function (card) {
+            const copy = card.cloneNode(true);
+            copy.setAttribute("aria-hidden", "true");
+            track.appendChild(copy);
+        });
+
+        // one full set = distance from the first card to the first copied card
+        function measureGallery() {
+            const shift = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
+            if (shift > 0) {
+                track.style.setProperty("--shift", shift + "px");
+                track.classList.add("is-running");
+            }
+        }
+
+        measureGallery();
+        window.addEventListener("load", measureGallery);       // again when all pictures have loaded
+        window.addEventListener("resize", measureGallery);
+        window.addEventListener("orientationchange", measureGallery);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(measureGallery);          // again when the fonts have loaded
+        }
+    }
     /*==================================================
     SCROLL-REVEAL OBSERVER (Wedding Functions / Invitation)
     ==================================================*/
@@ -762,7 +786,7 @@ $("#musicPlayer").click(function () {
 
     if (music.paused) {
         music.play().then(function () {
-            music.currentTime = 0;
+            music.currentTime = 12;
             $(".vinyl").css("animation-play-state", "running");
         }).catch(function (err) {
             console.log(err);
