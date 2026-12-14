@@ -592,6 +592,7 @@ body.intro-lock {
 /* the movement starts only after script.js has measured the track */
 .gallery-track.is-running {
   animation: galleryMove 25s linear infinite;
+  will-change: transform;
 }
 
 
@@ -606,7 +607,7 @@ body.intro-lock {
 }
 
 .gallery-card:hover {
-  transform: translateY(-8px) rotate(-2deg);
+  transform: none;
 }
 
 .gallery-card img {
@@ -623,6 +624,8 @@ body.intro-lock {
   font-size: 15px;
   letter-spacing: 4px;
 }
+
+
 
 
 /*==================================================
