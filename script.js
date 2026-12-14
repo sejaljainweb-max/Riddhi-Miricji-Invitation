@@ -1,47 +1,3 @@
-/* Wedding invite — vanilla jQuery port */
-
-// const DEV_MODE = true;
-
-// if (DEV_MODE) {
-
-//     phase = "hero";
-
-//     $("#video-screen").hide();
-//     $("#hero").removeClass("d-none");
-
-//     $("body").removeClass("intro-lock"); // Enable scrolling
-
-// } else {
-
-//     $("body").addClass("intro-lock");
-
-// }
-
-// $(function () {
-
-//     const DEV_MODE = true;
-
-//     const $video = $('#envelope-video');
-//     const video = $video[0];
-//     const $poster = $('#envelope-poster');
-//     const $hint = $('#tap-hint');
-//     const $videoScreen = $('#video-screen');
-//     const $hero = $('#hero');
-
-//     let phase = DEV_MODE ? 'hero' : 'intro';
-
-//     if (DEV_MODE) {
-
-//         $videoScreen.hide();
-//         $hero.removeClass('d-none');
-
-//     } else {
-
-//         $("body").addClass("intro-lock");
-
-//     }
-
-// Rest of your code...
 
 /*==================================================
 SETUP
@@ -87,18 +43,30 @@ $(function () {
     // Tap the envelope to start playback
     $videoScreen.on('click', function () {
 
+        if (phase !== 'intro') return;
+
+        music.volume = 0.30;
+        music.currentTime = 0;
+
         music.play().then(function () {
             $(".vinyl").css("animation-play-state", "running");
         }).catch(function (err) {
             console.log(err);
         });
-        if (phase !== 'intro') return;
+
         phase = 'playing';
+
         video.muted = false;
+
         const p = video.play();
+
         if (p && p.catch) {
-            p.catch(function () { video.muted = true; video.play().catch(function () { }); });
+            p.catch(function () {
+                video.muted = true;
+                video.play().catch(function () { });
+            });
         }
+
         $poster.fadeOut(200);
         $hint.fadeOut(200);
     });
@@ -592,7 +560,9 @@ $(function () {
     // can loop seamlessly.
     const track = document.querySelector(".gallery-track");
 
-    track.innerHTML += track.innerHTML;
+    if (track) {
+        track.innerHTML += track.innerHTML;
+    }
 
     /*==================================================
     SCROLL-REVEAL OBSERVER (Wedding Functions / Invitation)
@@ -778,23 +748,25 @@ music player
 ==================================================*/
 const music = document.getElementById("bgMusic");
 
-$("#enterBtn").click(function () {
+// $("#enterBtn").click(function () {
 
-    music.volume = .30;
+//     music.volume = .30;
+//     music.currentTime = 0;
 
-    music.play();
+//     music.play();
 
-    $(".vinyl").css("animation-play-state", "running");
+//     $(".vinyl").css("animation-play-state", "running");
 
-});
+// });
 $("#musicPlayer").click(function () {
 
     if (music.paused) {
-
-        music.play();
-
-        $(".vinyl").css("animation-play-state", "running");
-
+        music.play().then(function () {
+            music.currentTime = 0;
+            $(".vinyl").css("animation-play-state", "running");
+        }).catch(function (err) {
+            console.log(err);
+        });
     }
     else {
 
@@ -1052,7 +1024,7 @@ FIREFLIES ON FUNCTION IMAGES
 
     function rnd(range) { return (Math.random() - 0.5) * range; }
 
-   document.querySelectorAll('.function-card .image-border').forEach(function (photo) {
+    document.querySelectorAll('.function-card .image-border').forEach(function (photo) {
 
         var layer = document.createElement('div');
         layer.className = 'firefly-layer';
